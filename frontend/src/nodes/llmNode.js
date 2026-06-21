@@ -1,34 +1,37 @@
-// llmNode.js
-
-import { Handle, Position } from 'reactflow';
+import { useState } from 'react';
+import BaseNode, { NodeField, NodeSelect } from './BaseNode';
+import { FaRobot } from 'react-icons/fa';
 
 export const LLMNode = ({ id, data }) => {
+  const [model, setModel] = useState(data?.model || 'gpt-4');
 
   return (
-    <div style={{width: 200, height: 80, border: '1px solid black'}}>
-      <Handle
-        type="target"
-        position={Position.Left}
-        id={`${id}-system`}
-        style={{top: `${100/3}%`}}
-      />
-      <Handle
-        type="target"
-        position={Position.Left}
-        id={`${id}-prompt`}
-        style={{top: `${200/3}%`}}
-      />
-      <div>
-        <span>LLM</span>
+    <BaseNode
+      id={id}
+      title="LLM"
+      icon={<FaRobot />}
+      inputs={[
+        { id: 'system' },
+        { id: 'prompt' }
+      ]}
+      outputs={[{ id: 'response' }]}
+      className="llm-node"
+    >
+      <NodeField label="Model">
+        <NodeSelect
+          value={model}
+          onChange={(e) => setModel(e.target.value)}
+          options={[
+            { value: 'gpt-4', label: 'GPT-4' },
+            { value: 'gpt-3.5-turbo', label: 'GPT-3.5 Turbo' },
+            { value: 'claude-3', label: 'Claude 3' }
+          ]}
+        />
+      </NodeField>
+      <div className="node-info">
+        <span className="info-label">System</span>
+        <span className="info-label">Prompt</span>
       </div>
-      <div>
-        <span>This is a LLM.</span>
-      </div>
-      <Handle
-        type="source"
-        position={Position.Right}
-        id={`${id}-response`}
-      />
-    </div>
+    </BaseNode>
   );
-}
+};
